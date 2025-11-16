@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Live Longer SF – Hours of Life Added</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.82);
+      --accent: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+                   "SF Pro Text", "Segoe UI", sans-serif;
+      color: var(--text-main);
+
+      background: radial-gradient(circle at 0% 0%, #f2b300 0, #10b981 35%, #0596ff 70%, #021c3a 100%);
+      background-size: 220% 220%;
+      animation: lavaGradient 24s ease-in-out infinite;
+    }
+
+    @keyframes lavaGradient {
+      0%   { background-position: 0% 50%; }
+      33%  { background-position: 100% 50%; }
+      66%  { background-position: 50% 0%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .content {
+      width: 100%;
+      max-width: 760px;
+      text-align: left;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    h1.title {
+      font-size: clamp(2.6rem, 5vw, 3.4rem); /* biggest element */
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 620px;
+    }
+
+    .subtitle span {
+      font-style: italic;
+    }
+
+    .card {
+      border-radius: 24px;
+      padding: 18px 20px;
+      background: radial-gradient(circle at 20% 0%, rgba(255,255,255,0.22), rgba(0,0,0,0.16));
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      margin-bottom: 16px;
+    }
+
+    .ticker-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .ticker-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ticker-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .ticker-value {
+      font-size: clamp(3rem, 6vw, 4.2rem); /* second focal point */
+      font-weight: 800;
+    }
+
+    .ticker-unit {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .ticker-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* CTA card */
+
+    .cta-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .button-row {
+      margin-top: 2px;
+      margin-bottom: 2px;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 650;
+      color: #0b1f20;
+      text-decoration: none;
+      background-image: linear-gradient(135deg, #f9fb9b, #f2b300, #10b981);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+      transition: transform 0.09s ease-out, box-shadow 0.09s ease-out;
+    }
+
+    .primary-cta span.icon {
+      font-size: 1.05rem;
+    }
+
+    .primary-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.55);
+    }
+
+    .primary-cta:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+
+    .cta-host {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .cta-host strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Stats */
+
+    .stats-heading {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 4px 0 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      padding: 10px 10px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.5);
+      background: radial-gradient(circle at 30% 0%, rgba(255,255,255,0.16), rgba(255,255,255,0.03));
+      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .stat-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .about {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      max-width: 620px;
+    }
+
+    .footer {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 800px) {
+      .content { text-align: left; }
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="shell">
+    <main class="content">
+      <div class="kicker">LIVE LONGER PLATFORM · V0</div>
+      <h1 class="title">Live Longer SF · Hours of Life Added</h1>
+      <p class="subtitle">
+        Clayton Farms (YC W19) makes salads that make you live longer.
+        This page tracks the total hours of life we’ve added back so far
+        from the <span>Live Longer Salad Drop</span>.
+      </p>
+
+      <!-- TICKER CARD -->
+      <section class="card ticker-card" aria-label="Live longer hours tracker">
+        <div class="ticker-label">Total Hours Added · Live Longer Tracker</div>
+        <div class="ticker-row">
+          <div id="tickerValue" class="ticker-value">0</div>
+          <div class="ticker-unit">hours of life added</div>
+        </div>
+        <div id="tickerNote" class="ticker-note">
+          Pulling latest data…
+        </div>
+      </section>
+
+      <!-- CTA CARD -->
+      <section class="card cta-card" aria-label="Join Live Longer Salad Drop waitlist">
+        <div class="cta-title">Next Salad Drop</div>
+        <div class="button-row">
+          <a class="primary-cta"
+             href="https://luma.com/hwl38cse"
+             target="_blank"
+             rel="noopener noreferrer">
+            <span>Join Waitlist on Luma</span>
+            <span class="icon">↗</span>
+          </a>
+        </div>
+        <div class="cta-host">
+          Hosted by <strong>Clayton Mooney</strong> · Clayton Farms (YC W19)
+        </div>
+      </section>
+
+      <!-- DAILY IMPACT STATS -->
+      <div class="stats-heading">TODAY'S IMPACT</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">People Served / Day</div>
+          <div id="statPeoplePerDay" class="stat-value">–</div>
+          <div class="stat-caption">founders & operators fueled</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Hours / Person</div>
+          <div id="statHoursPerPerson" class="stat-value">–</div>
+          <div class="stat-caption">extra life per salad lover</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Hours / Day</div>
+          <div id="statHoursPerDay" class="stat-value">–</div>
+          <div class="stat-caption">total hours added daily</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Minutes / Day</div>
+          <div id="statMinutesPerDay" class="stat-value">–</div>
+          <div class="stat-caption">life added every single day</div>
+        </div>
+      </div>
+
+      <p class="about">
+        Founders eat our salads to stay locked in; each salad extends your life by one day.
+        We’ve sold out every day we’ve made salads. Sign up for the next drop.
+      </p>
+      <div class="footer">
+        © 2025 LiveLongerSF · Based on internal estimates – not medical advice.
+      </div>
+    </main>
+  </div>
+
+  <!-- ============== GOOGLE SHEET–DRIVEN TICKER & STATS ============== -->
+  <script>
+    // Published-to-web CSV URL (Clayton's sheet)
+    const SHEET_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vT77UIsOoF9uyofZNSlkerDH7MhuwgtDjUJNhuLmSaBv_gktNjLg6ioU2CYqMbVGPa3bDsQ3nbOvsXd/pub?output=csv";
+
+    // Simple public CORS proxy for v0
+    function corsProxyUrl(url) {
+      const encoded = encodeURIComponent(url);
+      return `https://api.allorigins.win/raw?url=${encoded}`;
+    }
+
+    function normalizeKey(k) {
+      return k.toLowerCase().replace(/[^a-z0-9]+/g, "");
+    }
+
+    async function fetchConfig() {
+      const res = await fetch(corsProxyUrl(SHEET_CSV_URL));
+      if (!res.ok) throw new Error("Failed to load ticker CSV via proxy");
+      const text = await res.text();
+      const lines = text.trim().split(/\r?\n/);
+      const raw = {};
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        const parts = trimmed.split(",");
+        const key = parts[0];
+        const value = parts.slice(1).join(",");
+        if (!key) continue;
+        raw[key.trim()] = (value || "").trim();
+      }
+
+      const cfg = {};
+      for (const [k, v] of Object.entries(raw)) {
+        cfg[normalizeKey(k)] = v;
+      }
+      return cfg;
+    }
+
+    // Ticker that syncs to time of day & effectively resets its daily increment at midnight
+    function startTickerFromConfig(cfg) {
+      const valueEl = document.getElementById("tickerValue");
+      const noteEl  = document.getElementById("tickerNote");
+
+      // Baseline at local midnight: use sheet value if present, otherwise 8,250,000
+      const baselineHours = (function () {
+        const fromSheet = parseFloat(
+          cfg["totalcumulativehoursadded"] ??
+          cfg["totalhoursadded"] ??
+          cfg["totalhours"]
+        );
+        return Number.isFinite(fromSheet) ? fromSheet : 8250000;
+      })();
+
+      // Rate in hours per minute: prefer explicit sheet value, else derive, else fallback 1.997
+      let ratePerMinute = parseFloat(
+        cfg["hoursaddedperminute"] ??
+        cfg["rateperminute"]
+      );
+      if (!Number.isFinite(ratePerMinute)) {
+        const hoursPerDayFromSheet = parseFloat(
+          cfg["averagehoursaddedperday"] ??
+          cfg["hoursperday"]
+        );
+        if (Number.isFinite(hoursPerDayFromSheet)) {
+          ratePerMinute = hoursPerDayFromSheet / 1440;
+        } else {
+          ratePerMinute = 1.997;
+        }
+      }
+
+      const decimals = 2;
+
+      function getCurrentHours() {
+        const now = new Date();
+        const minutesToday =
+          now.getHours() * 60 +
+          now.getMinutes() +
+          now.getSeconds() / 60;
+
+        const todayIncrement = ratePerMinute * minutesToday;
+        return baselineHours + todayIncrement;
+      }
+
+      function updateTicker() {
+        const value = getCurrentHours();
+        valueEl.textContent = value.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      if (noteEl) {
+        noteEl.textContent =
+          "Updates all day based on our current daily impact, then syncs again at midnight.";
+      }
+
+      updateTicker();
+      setInterval(updateTicker, 80);
+    }
+
+    function fillStatsFromConfig(cfg) {
+      const peoplePerDay   = parseFloat(cfg["averagepeopleservedperday"] || "0");
+      const hoursPerPerson = parseFloat(cfg["averagehoursaddedperperson"] || "0");
+      const hoursPerDay    = parseFloat(
+        cfg["averagehoursaddedperday"] ??
+        cfg["hoursperday"] ??
+        "0"
+      );
+      const minutesPerDay  = parseFloat(cfg["totalminutesaddedperday"] || "0");
+
+      const elPeople   = document.getElementById("statPeoplePerDay");
+      const elHPerPers = document.getElementById("statHoursPerPerson");
+      const elHPerDay  = document.getElementById("statHoursPerDay");
+      const elMinDay   = document.getElementById("statMinutesPerDay");
+
+      if (elPeople) {
+        elPeople.textContent = peoplePerDay
+          ? peoplePerDay.toLocaleString("en-US", { maximumFractionDigits: 0 })
+          : "–";
+      }
+
+      if (elHPerPers) {
+        elHPerPers.textContent = hoursPerPerson
+          ? hoursPerPerson.toLocaleString("en-US", { maximumFractionDigits: 1 })
+          : "–";
+      }
+
+      if (elHPerDay) {
+        elHPerDay.textContent = hoursPerDay
+          ? hoursPerDay.toLocaleString("en-US", { maximumFractionDigits: 0 })
+          : "–";
+      }
+
+      if (elMinDay) {
+        elMinDay.textContent = minutesPerDay
+          ? minutesPerDay.toLocaleString("en-US", { maximumFractionDigits: 0 })
+          : "–";
+      }
+    }
+
+    async function initTicker() {
+      const noteEl = document.getElementById("tickerNote");
+      try {
+        const cfg = await fetchConfig();
+        startTickerFromConfig(cfg);
+        fillStatsFromConfig(cfg);
+      } catch (err) {
+        console.error(err);
+        if (noteEl) {
+          noteEl.textContent = "Unable to load live data. Showing placeholder value.";
+        }
+      }
+    }
+
+    initTicker();
+  </script>
+</body>
+</html>
